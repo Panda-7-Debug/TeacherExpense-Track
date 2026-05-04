@@ -32,24 +32,24 @@ function TabBar({ tab, setTab, onAdd, accent, accent2 }) {
     <button onClick={() => setTab(key)} className="tap"
       type="button"
       style={{
-        flex: 1, display:'flex', flexDirection:'column', alignItems:'center', gap: 2,
+        flex: 1, display:'flex', flexDirection:'column', alignItems:'center', gap: 1,
         background:'transparent', border:'none',
         color: tab===key ? accent : 'var(--text-2)',
-        padding: '8px 0',
+        padding: '6px 0',
       }}>
-      <Icon name={icon} size={24} color={tab===key ? accent : 'currentColor'} strokeWidth={tab===key ? 2.4 : 2} />
-      <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: 0.1 }}>{label}</span>
+      <Icon name={icon} size={20} color={tab===key ? accent : 'currentColor'} strokeWidth={tab===key ? 2.4 : 2} />
+      <span style={{ fontSize: 9, fontWeight: 600, letterSpacing: 0.1 }}>{label}</span>
     </button>
   );
   return (
     <div style={{
-      position:'absolute', left: 12, right: 12,
+      position:'absolute', left: 14, right: 14,
       bottom: 'max(4px, calc(var(--safe-bottom) - 18px))',
       zIndex: 30,
-      display:'flex', alignItems:'center', gap: 12,
+      display:'flex', alignItems:'center', gap: 10,
     }}>
       <div className="glass-floating" style={{
-        flex: 1, height: 64, borderRadius: 28,
+        flex: 1, height: 52, borderRadius: 24,
         display:'flex', alignItems:'center', padding: '0 4px',
       }}>
         {item('summary', 'Summary', 'PieChart')}
@@ -58,7 +58,7 @@ function TabBar({ tab, setTab, onAdd, accent, accent2 }) {
       <button onClick={onAdd} className="tap" aria-label="Add expense"
         type="button"
         style={{
-          width: 64, height: 64, borderRadius: 32, border: 'none',
+          width: 52, height: 52, borderRadius: 26, border: 'none',
           background: `linear-gradient(160deg, ${accent} 0%, ${accent} 50%, ${accent2} 100%)`,
           color: '#fff', display:'flex', alignItems:'center', justifyContent:'center',
           boxShadow:
@@ -67,7 +67,7 @@ function TabBar({ tab, setTab, onAdd, accent, accent2 }) {
             `0 6px 18px ${accent}66, `+
             '0 2px 4px rgba(0,0,0,0.12)',
         }}>
-        <Icon name="Plus" size={28} color="#fff" strokeWidth={2.6} />
+        <Icon name="Plus" size={24} color="#fff" strokeWidth={2.6} />
       </button>
     </div>
   );
