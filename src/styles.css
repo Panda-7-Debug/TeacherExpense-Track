@@ -46,15 +46,24 @@
 
 html, body {
   margin: 0; padding: 0;
-  height: 100%;
   overscroll-behavior: none;
 }
+/* Extend html beyond the viewport on the bottom by env(safe-area-inset-bottom)
+   so the background gradient reaches into the home-indicator zone on iPhones,
+   working around iOS 26 safe-area bugs documented on MacRumors / Apple Dev forums. */
 html {
+  min-height: 100%;
+  min-height: calc(100% + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
   background-color: #000;
   background-attachment: fixed;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   transition: background-image 400ms ease;
+}
+body {
+  min-height: 100%;
 }
 body {
   background: transparent;
