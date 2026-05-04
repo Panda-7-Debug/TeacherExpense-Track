@@ -104,6 +104,14 @@ export default function App() {
 
   window.__activeAccent = accentDef.accent;
 
+  useEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    html.setAttribute('data-bg', bgPreset);
+    html.style.setProperty('--accent', accentDef.accent);
+    html.style.setProperty('--accent-2', accentDef.accent2);
+  }, [dark, bgPreset, accentDef.accent, accentDef.accent2]);
+
   const showToast = (msg) => {
     setToast(msg);
     clearTimeout(showToast._t);
