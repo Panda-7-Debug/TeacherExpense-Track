@@ -44,7 +44,7 @@ function TabBar({ tab, setTab, onAdd, accent, accent2 }) {
   return (
     <div style={{
       position:'absolute', left: 12, right: 12,
-      bottom: 'max(8px, var(--safe-bottom))',
+      bottom: 'max(4px, calc(var(--safe-bottom) - 18px))',
       zIndex: 30,
       display:'flex', alignItems:'center', gap: 12,
     }}>
@@ -232,13 +232,10 @@ export default function App() {
 
   return (
     <div className="app-root"
-      data-theme={dark ? 'dark' : 'light'}
-      data-bg={bgPreset}
       style={{
         '--accent': accentDef.accent,
         '--accent-2': accentDef.accent2,
       }}>
-      <div className="stage-bg" />
       <div style={{
         position:'absolute', inset:0,
         backgroundImage: dark
