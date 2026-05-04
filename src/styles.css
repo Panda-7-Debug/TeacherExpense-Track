@@ -116,7 +116,7 @@ html, body {
   margin: 0; padding: 0;
   height: 100%;
   overscroll-behavior: none;
-  background: #2a2530;
+  background: #000;
 }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
@@ -131,6 +131,11 @@ body {
   position: fixed; inset: 0;
   overflow: hidden;
   color: var(--text);
+}
+.app-root .stage-bg {
+  /* extend the gradient under the home-indicator area so there's no visible band */
+  inset: 0;
+  bottom: calc(0px - var(--safe-bottom));
 }
 
 .stage-bg { position: absolute; inset: 0; transition: background 400ms ease; }
