@@ -110,6 +110,30 @@ export default function App() {
     html.setAttribute('data-bg', bgPreset);
     html.style.setProperty('--accent', accentDef.accent);
     html.style.setProperty('--accent-2', accentDef.accent2);
+
+    // iOS PWA paints the home-indicator zone using <meta theme-color>.
+    // Match it to the bottom of the active gradient so it blends in.
+    const BG_BOTTOM_COLORS = {
+      'warm-light':     '#e7d8ff',
+      'warm-dark':      '#0f0a1a',
+      'cool-light':     '#d6f1ee',
+      'cool-dark':      '#0a1228',
+      'mint-light':     '#dceeff',
+      'mint-dark':      '#0a141f',
+      'lavender-light': '#dce6ff',
+      'lavender-dark':  '#0e0a22',
+      'neutral-light':  '#efeae3',
+      'neutral-dark':   '#121214',
+    };
+    const key = `${bgPreset}-${dark ? 'dark' : 'light'}`;
+    const themeColor = BG_BOTTOM_COLORS[key] || '#000';
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', themeColor);
   }, [dark, bgPreset, accentDef.accent, accentDef.accent2]);
 
   const showToast = (msg) => {
