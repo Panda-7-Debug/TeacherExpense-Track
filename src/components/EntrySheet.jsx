@@ -200,7 +200,6 @@ export function EntrySheet({ open, initial, allCategories, accent, dark, onSave,
               </button>
             )}
             <input ref={fileInput} type="file" accept="image/*,application/pdf"
-              capture="environment"
               style={{ display: 'none' }}
               onChange={(ev) => handleFile(ev.target.files && ev.target.files[0])} />
             {warning && (
