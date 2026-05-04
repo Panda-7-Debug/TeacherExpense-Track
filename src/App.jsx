@@ -236,8 +236,10 @@ export default function App() {
         '--accent': accentDef.accent,
         '--accent-2': accentDef.accent2,
       }}>
+      <div className="bg-base" />
+      <div className="bg-accent" />
       <div style={{
-        position:'absolute', inset:0,
+        position:'fixed', inset:0,
         backgroundImage: dark
           ? 'radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px)'
           : 'radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)',
