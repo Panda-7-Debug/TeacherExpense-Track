@@ -44,7 +44,7 @@ function TabBar({ tab, setTab, onAdd, accent, accent2 }) {
   return (
     <div style={{
       position:'absolute', left: 14, right: 14,
-      bottom: 'max(2px, calc(var(--safe-bottom) - 28px))',
+      bottom: 'max(8px, var(--safe-bottom))',
       zIndex: 30,
       display:'flex', alignItems:'center', gap: 10,
     }}>
