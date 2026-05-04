@@ -236,8 +236,6 @@ export default function App() {
         '--accent': accentDef.accent,
         '--accent-2': accentDef.accent2,
       }}>
-      <div className="bg-base" />
-      <div className="bg-accent" />
       <div style={{
         position:'fixed', inset:0,
         backgroundImage: dark
